@@ -5,14 +5,14 @@ local modem = peripheral.wrap("right")
 
 -- Variables
 local inputs = {
-    enterBtn = "front",
-    exitBtn = "back",
-    eExitBtn = "right"
+    enterBtn = "down",
+    exitBtn = "south",
+    eExitBtn = "north"
 }
 
 local outputs = {
-    outerDoor = "top",
-    innerDoor = "bottom"
+    outerDoor = "east",
+    innerDoor = "west"
 }
 
 local DOOR_OPEN_TIME = 3
@@ -24,12 +24,13 @@ local lockdown = false
 
 -- Setup
 modem.open(CMD_CHANNEL)
+monitor.setTextScale(1.5)
 
 -- Functions
 local function setStatus(status)
     monitor.clear()
     monitor.setCursorPos(1, 1)
-    monitor.write("AIRLOCK // ")
+    monitor.write("        AIRLOCK // ")
 
     if lockdown then
         monitor.write("LOCKDOWN")
